@@ -1,0 +1,6 @@
+{
+  "test_accuracy": 0.95,
+  "macro_f1": 0.9488242485417734,
+  "errors": 80,
+  "total": 1600
+}
