@@ -1,4 +1,4 @@
-# Brain MRI Tumor Classification with Explainable AI
+# Brain MRI Tumor Classification with Explainable AI 
 
 Deep learning pipeline that classifies brain MRI slices into 4 classes (**glioma, meningioma, pituitary tumor, no tumor**), compares several CNN architectures, and explains each prediction with **Grad-CAM** heatmaps. Includes a Streamlit demo app.
 
@@ -101,4 +101,4 @@ Model weights are not stored in this repository (file size). Training ResNet50 t
 
 ## Credits
 
-Dataset: *Brain Tumor MRI Dataset* by Masoud Nickparvar (Kaggle). Pretrained weights: torchvision (ImageNet).
+Dataset: *Brain Tumor MRI Dataset* by Masoud Nickparvar ( on Kaggle). Pretrained weights: torchvision (ImageNet).
