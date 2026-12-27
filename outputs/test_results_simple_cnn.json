@@ -1,0 +1,8 @@
+{
+  "test_accuracy": 0.8125,
+  "macro_f1": 0.8088015518839812,
+  "errors": 300,
+  "total": 1600,
+  "glioma_recall": 0.6075,
+  "params_m": 0.390404
+}
