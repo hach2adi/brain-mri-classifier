@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,glioma_recall,params_m,train_min
+resnet50,0.95,0.9488242485417734,0.8175,23.516228,
