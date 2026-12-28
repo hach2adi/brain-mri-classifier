@@ -1,0 +1,83 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA</title><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22263f;--coral:#f97f6b;--mint:#8fdcc2;--amber:#ffc867;--bg:#eef6f6;--mute:#7b8099}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px Barlow,Arial,sans-serif;padding-left:84px}
+h1,h2,.big,.logo{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
+nav{position:fixed;inset:0 auto 0 0;width:84px;background:var(--ink);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:24px}
+nav a{width:68px;height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--coral);text-decoration:none;font-size:11px}nav a:hover,nav a.on{background:var(--coral);color:#fff}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;gap:12px}
+.logo{font-size:26px;font-weight:700}.tag{color:var(--mute);font-size:13px}main{padding:24px 32px;max-width:1350px}
+h1{font-size:30px;margin-bottom:18px}.grid{display:grid;gap:20px;margin-bottom:20px}.k{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:3fr 2fr}
+.card{background:#fff;border-radius:10px;overflow:hidden}.card h2{background:var(--ink);color:#fff;font-size:18px;padding:12px 18px}.body{padding:18px}
+.kpi{display:flex;justify-content:space-between;align-items:center}.big{font-size:40px;font-weight:700}.kpi small{color:var(--mute)}
+.dot{width:58px;height:58px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;flex:none}
+.bars{display:flex;justify-content:space-around;align-items:flex-end;height:240px;border-bottom:2px solid var(--bg)}
+.pair{display:flex;gap:6px;align-items:flex-end;height:100%}.b{width:22px;background:var(--c);border-radius:4px 4px 0 0;position:relative}
+.b span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px}.names{display:flex;justify-content:space-around;padding-top:8px;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bg)}th{color:var(--mute);font-weight:500}
+.imgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.imgs img{width:100%;border-radius:8px}
+button,.btn{background:var(--coral);color:#fff;border:0;border-radius:6px;padding:10px 20px;font:500 15px Barlow,Arial;cursor:pointer;text-decoration:none}
+select,input[type=text]{padding:9px;border:1px solid #d5dde6;border-radius:6px;width:100%;margin-bottom:8px;font:inherit}
+.half{grid-template-columns:1fr 1fr}.track{background:var(--bg);height:8px;margin:3px 0 10px}.track div{background:#3fbf9a;height:8px}
+@media(max-width:1000px){.half,.two,.imgs{grid-template-columns:1fr}.k{grid-template-columns:1fr 1fr}.two,.imgs{grid-template-columns:1fr}}
+</style></head><body>
+<nav>{% for url,key,label,d in [('/','dash','Accueil','M3 11l9-8 9 8v10h-6v-6H9v6H3z'),
+('/review','review','Revue','M3 12h4l3-8 4 16 3-8h4'),('/analyse','single','Analyse','M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6'),
+('/compare','compare','Modèles','M5 20v-7M12 20V4M19 20v-11'),('/limits','limits','Limites','M12 3l10 18H2zM12 10v5M12 18v.5')] %}
+<a href="{{url}}" class="{{'on' if page==key}}"><svg class="i" viewBox="0 0 24 24"><path d="{{d}}"/></svg><span>{{label}}</span></a>{% endfor %}</nav>
+<header><div class="logo">NEXORA</div><div class="tag">Prototype de recherche, non validé cliniquement</div></header><main>
+{% if page=='dash' %}<h1>Tableau de bord</h1>{% if not best %}<p>Aucun résultat dans outputs/.</p>{% else %}
+<div class="grid k">{% for t,v,s,c,d in [
+ ('Meilleure exactitude','%.1f%%'|format(best.acc),best.name,'var(--ink)','M4 16l6-6 4 4 6-7M15 7h5v5'),
+ ('Rappel gliome','%.1f%%'|format(best.glioma),'point faible','var(--coral)','M12 4v10M12 19v1'),
+ ('Quasi-doublons','28%','455 sur 1 600 images de test','var(--amber)','M8 8h12v12H8zM4 16V4h12'),
+ ('Images de test','1 600','4 classes','var(--mint)','M4 5h16v14H4zM4 15l5-5 8 9')] %}
+<div class="card"><h2>{{t}}</h2><div class="body kpi"><div><div class="big">{{v}}</div><small>{{s}}</small></div>
+<div class="dot" style="--c:{{c}}"><svg class="i" viewBox="0 0 24 24"><path d="{{d}}"/></svg></div></div></div>{% endfor %}</div>
+<div class="grid two"><div class="card"><h2>Exactitude avec et sans doublons</h2><div class="body"><div class="bars">{% for r in rows %}<div class="pair">
+{% for v,c in [(r.acc,'var(--ink)'),(r.clean,'var(--mint)')] %}<div class="b" style="height:{{v*0.9}}%;--c:{{c}}"><span>{{'%.1f'|format(v)}}</span></div>{% endfor %}</div>{% endfor %}</div>
+<div class="names">{% for r in rows %}<span>{{r.name}}</span>{% endfor %}</div>
+<div class="legend"><span><i style="--c:var(--ink)"></i>Test complet (%)</span><span><i style="--c:var(--mint)"></i>Sans doublons (%)</span></div></div></div>
+<div class="card"><h2>Validation par époque</h2><div class="body">{% set cs=['var(--ink)','#3fbf9a','var(--coral)','var(--amber)'] %}
+<svg viewBox="-34 -8 644 232" width="100%">{% for y,l in [(0,100),(100,75),(200,50)] %}<line x1="0" x2="600" y1="{{y}}" y2="{{y}}" stroke="#e6eef0"/><text x="-32" y="{{y+4}}" font-size="12" fill="#7b8099">{{l}}%</text>{% endfor %}
+{% for n,p in curves.items() %}<polyline points="{{p}}" fill="none" stroke="{{cs[loop.index0]}}" stroke-width="3"/>{% endfor %}<text x="0" y="220" font-size="12">époque 1</text><text x="550" y="220" font-size="12">12</text></svg>
+<div class="legend">{% for n in curves %}<span><i style="--c:{{cs[loop.index0]}}"></i>{{n}}</span>{% endfor %}</div></div></div></div>
+<div class="card"><h2>Comparaison des modèles</h2><div class="body"><table><tr><th>Modèle</th><th>Exactitude</th><th>F1 macro</th><th>Rappel gliome</th><th>Paramètres (M)</th></tr>
+{% for r in rows %}<tr><td>{{r.name}}</td><td>{{'%.2f'|format(r.acc)}} %</td><td>{{'%.4f'|format(r.f1)}}</td><td>{{'%.2f'|format(r.glioma)}} %</td><td>{{'%.1f'|format(r.params)}}</td></tr>{% endfor %}</table></div></div>{% endif %}
+{% elif page=='single' %}<h1>Analyser une image</h1>
+<div class="card grid"><h2>Choisir une image</h2><form class="body" method="post" enctype="multipart/form-data">
+<label>Modèle<select name="model">{% for k,v in models.items() %}<option value="{{k}}" {{'selected' if form.get('model')==k}}>{{v}}</option>{% endfor %}</select></label>
+<p><label>Importer une image <input type="file" name="image" accept=".jpg,.jpeg,.png"></label></p>
+{% if has_test %}<p class="tag">Ou prendre une image du jeu de test :</p><select name="truth" aria-label="Classe réelle"><option value="">Classe réelle</option>{% for k,v in labels.items() %}<option value="{{k}}" {{'selected' if form.get('truth')==k}}>{{v}}</option>{% endfor %}</select>
+<input type="text" name="number" inputmode="numeric" value="{{form.get('number','1')}}" aria-label="Numéro de l’image">{% endif %}<button>Analyser</button></form></div>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% if case %}{% set o=case.opinions[0] %}<div class="card grid"><h2>{{o.model}} : {{o.label}} ({{'%.1f'|format(o.score)}} %)</h2><div class="body imgs">
+<figure><img src="{{case.image}}" alt="IRM"><figcaption class="tag">Image d’origine</figcaption></figure>
+<figure><img src="{{case.heat}}" alt="Grad-CAM"><figcaption class="tag">Grad-CAM</figcaption></figure>
+<div>{% if truth %}<p><b>{{'Correct' if truth==o.label else 'Erreur'}}</b> : classe réelle {{truth}}</p><br>{% endif %}
+{% for l,p in o.dist %}<div>{{l}} : {{'%.1f'|format(p)}} %</div><div class="track"><div style="width:{{p}}%"></div></div>{% endfor %}
+<p class="tag">Score non calibré : une erreur peut avoir un score élevé.</p></div></div></div>{% endif %}
+{% elif page=='compare' %}<h1>Matrices de confusion</h1><div class="grid half">{% for n,k in figs %}<div class="card"><h2>{{n}}</h2><div class="body"><img src="/figure/confusion_matrix_{{k}}" alt="Matrice de confusion {{n}}" width="100%"></div></div>{% endfor %}</div>
+{% elif page=='limits' %}<h1>Fiabilité et limites</h1>
+<div class="card grid"><h2>Fuite de données</h2><div class="body"><p>455 des 1 600 images de test (28 %) ont une copie quasi identique dans l’entraînement, surtout dans la classe sans tumeur.</p>{% if pairs %}<img src="/figure/duplicate_pairs" alt="Paires quasi identiques" width="100%">{% endif %}</div></div>
+<div class="card grid"><h2>Essai sur le gliome</h2><div class="body">Perte pondérée sur EfficientNet-B0 : rappel de 82,25 % à 82,75 %, soit 2 images. Pas de gain significatif.</div></div>
+<div class="card grid"><h2>Ce que l’application ne fait pas</h2><div class="body">Elle n’est pas validée cliniquement et ne remplace pas un médecin. Elle choisit toujours parmi 4 classes, analyse une seule coupe, et Grad-CAM n’indique pas la position exacte d’une tumeur.</div></div>
+{% else %}<h1>Revue médicale</h1>
+<div class="card grid"><h2>Importer des coupes IRM (sans donnée patient)</h2><form class="body" method="post" enctype="multipart/form-data">
+<input type="file" name="images" accept=".jpg,.jpeg,.png" multiple required> <button>Analyser</button> <a class="btn" href="/report.csv">Rapport CSV</a></form></div>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% for c in cases %}<div class="card grid"><h2>{{c.status}} : {{c.name}}</h2><div class="body imgs">
+<figure><img src="{{c.image}}" alt="IRM"><figcaption class="tag">Image d’origine</figcaption></figure>
+<figure><img src="{{c.heat}}" alt="Grad-CAM"><figcaption class="tag">Grad-CAM ({{c.cam_model}})</figcaption></figure>
+<div><table>{% for o in c.opinions %}<tr><td>{{o.model}}{% if o.key=='simple_cnn' %} <small class="tag">comparaison seulement</small>{% endif %}</td><td>{{o.label}}</td><td>{{'%.1f'|format(o.score)}} %</td></tr>{% endfor %}</table><br>
+<form class="decide" data-name="{{c.name}}" data-opinions="{% for o in c.opinions %}{{o.model}}: {{o.label}}; {% endfor %}">
+<select required aria-label="Décision"><option value="">Décision du médecin</option>{% for l in labels.values() %}<option>{{l}}</option>{% endfor %}<option>Incertain</option></select>
+<input type="text" placeholder="Commentaire" aria-label="Commentaire"><button>Enregistrer</button> <span role="status"></span></form></div></div></div>{% endfor %}{% endif %}
+</main><script>
+document.querySelectorAll('.decide').forEach(f=>f.onsubmit=async e=>{e.preventDefault();
+const r=await fetch('/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.dataset.name,opinions:f.dataset.opinions,choice:f.querySelector('select').value,note:f.querySelector('input').value})});
+f.querySelector('[role=status]').textContent=r.ok?'Enregistré':'Échec';});
+</script></body></html>
